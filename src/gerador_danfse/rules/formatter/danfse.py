@@ -69,6 +69,7 @@ from gerador_danfse.rules.formatting.suppression import (
     resolve_watermark,
     should_render_party_block,
     should_render_tributacao_municipal,
+    should_show_pis_cofins_retention,
 )
 
 
@@ -346,6 +347,7 @@ class DanfseFormatter:
                 competencia=competencia,
                 label=label,
             ),
+            mostrar_pis_cofins=should_show_pis_cofins_retention(competencia),
         )
 
     def _format_tributacao_ibs_cbs(
