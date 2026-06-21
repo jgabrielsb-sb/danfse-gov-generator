@@ -11,9 +11,14 @@ MESSAGE_FIELD_SUFFIXES = (
 )
 OPTIONAL_SECTION_BLOCKS = frozenset({
     "tributacao_federal",
-    "tributacao_ibs_cbs",
     "informacoes_complementares",
     "canhoto",
+})
+
+_PIS_COFINS_KEYS = frozenset({
+    "tributacao_federal.valor_pis_debito_apuracao_propria",
+    "tributacao_federal.valor_cofins_debito_apuracao_propria",
+    "tributacao_federal.tipo_retencao_pis_cofins",
 })
 
 
@@ -83,6 +88,10 @@ def is_field_visible(spec: FieldSpec, data: FormattedDanfse, value: str) -> bool
         if spec.kind == "qrcode":
             return has_meaningful_value(value)
         return True
+
+    if spec.key in _PIS_COFINS_KEYS:
+        fed = data.tributacao_federal
+        return fed is not None and fed.mostrar_pis_cofins
 
     if spec.optional and not has_meaningful_value(value):
         return False

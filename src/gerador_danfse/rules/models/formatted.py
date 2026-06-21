@@ -110,6 +110,7 @@ class FormattedTributacaoFederal(FormattedBaseModel):
     valor_pis: str = "-"
     valor_cofins: str = "-"
     tipo_retencao_pis_cofins: str = "-"
+    mostrar_pis_cofins: bool = False
 
 
 class FormattedIbsUf(FormattedBaseModel):
