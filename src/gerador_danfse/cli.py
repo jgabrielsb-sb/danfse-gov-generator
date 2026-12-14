@@ -14,13 +14,22 @@ def build_parser() -> argparse.ArgumentParser:
     gen.add_argument("xml", help="Input NFS-e XML path")
     gen.add_argument("pdf", help="Output PDF path")
     gen.add_argument("--watermark", default=None, help="Optional watermark text")
+    status = gen.add_mutually_exclusive_group()
+    status.add_argument("--cancelada", action="store_true", help="Stamp the DANFSe as CANCELADA")
+    status.add_argument("--substituida", action="store_true", help="Stamp the DANFSe as SUBSTITUIDA")
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.cmd == "generate":
-        generate_danfse_pdf(args.xml, args.pdf, watermark=args.watermark)
+        generate_danfse_pdf(
+            args.xml,
+            args.pdf,
+            watermark=args.watermark,
+            is_cancelada=args.cancelada,
+            is_substituida=args.substituida,
+        )
         return 0
     return 2
 
