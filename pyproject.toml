@@ -17,7 +17,7 @@ only-include = [
 
 [project]
 name = "gerador-danfse"
-version = "1.0.3"
+version = "1.1.0"
 description = "Generate DANFSe PDF (auxiliary NFS-e document) from Brazilian NFS-e XML."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -55,7 +55,7 @@ dev = [
 Homepage = "https://pypi.org/project/gerador-danfse/"
 
 [project.scripts]
-danfse = "danfse.cli:main"
+danfse = "gerador_danfse.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

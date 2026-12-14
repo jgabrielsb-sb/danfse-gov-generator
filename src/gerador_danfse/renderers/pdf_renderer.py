@@ -14,7 +14,7 @@ from gerador_danfse.layout.models import DanfseLayoutPlan, LayoutElement, Positi
 from gerador_danfse.renderers.assets import resolve_logo_path
 from gerador_danfse.renderers.pdf_text import fit_text, wrap_text
 from gerador_danfse.renderers.qrcode import QrCodePayload, build_qrcode_image
-from gerador_danfse.renderers.watermark import draw_watermark
+from gerador_danfse.renderers.watermark import draw_status_stamp, draw_watermark
 
 LABEL_FONT = "Helvetica"
 LABEL_SIZE = 5.5
@@ -39,6 +39,7 @@ LINE_COLOR = colors.black
 class PdfRenderOptions:
     watermark_text: str | None = None
     logo_path: str | Path | None = None
+    status_stamp: str | None = None
 
 
 def render_pdf(
@@ -55,6 +56,7 @@ def render_pdf(
     try:
         pdf = rl_canvas.Canvas(str(out), pagesize=(PAGE_WIDTH_PT, PAGE_HEIGHT_PT))
         watermark = options.watermark_text if options.watermark_text is not None else plan.watermark
+        draw_status_stamp(pdf, options.status_stamp)
         draw_watermark(pdf, watermark or None)
         _draw_page_border(pdf, plan)
         if plan.homologacao_aviso:

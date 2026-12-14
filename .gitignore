@@ -50,3 +50,5 @@ logs.db
 database/
 tests/fixtures
 tests/generated
+# package data (must be tracked despite the data/ rule above)
+!src/gerador_danfse/rules/catalog/data/
